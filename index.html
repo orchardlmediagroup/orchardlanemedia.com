@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orchard Lane Media | Alberta stories, on screen</title>
+<meta name="description" content="Orchard Lane Media is an Edmonton production company working in documentary, live sport and community storytelling.">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="preload" href="fonts/SpaceGrotesk.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="olm" viewBox="0 0 186 92">
+    <g fill="none" stroke="currentColor" stroke-width="14"><circle cx="28" cy="60" r="21"/><path d="M95 88V32M95 60a21 21 0 0 1 42 0v28M137 60a21 21 0 0 1 42 0v28"/></g>
+    <path fill="currentColor" d="M65 16L79 4v84H65z"/>
+  </symbol>
+</svg>
+
+<header class="bar" id="bar">
+  <a class="logo" href="./" aria-label="Orchard Lane Media, home"><svg viewBox="0 0 186 92" aria-hidden="true"><use href="#olm"/></svg></a>
+  <nav class="links" aria-label="Main">
+    <a href="work.html">Work</a>
+    <span class="sub"><button type="button" id="studioBtn" aria-expanded="false" aria-controls="studioMenu">Studio</button>
+      <span class="submenu" id="studioMenu" hidden><a href="studio.html">Studio history</a><a href="people.html">People</a><a href="organizations.html">Organizations</a></span></span>
+    <a href="services.html">Services</a>
+    <a href="frame-forward.html">Frame Forward</a>
+    <a href="contact.html">Contact</a>
+    <span class="lang" aria-label="Language"><b>EN</b> / <a href="fr-frame-forward.html" lang="fr" hreflang="fr" title="Frame Forward en français">FR</a></span>
+  </nav>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu">
+    <a href="work.html">Work</a>
+    <a href="studio.html">Studio history</a>
+    <a href="people.html">People</a>
+    <a href="organizations.html">Organizations</a>
+    <a href="services.html">Services</a>
+    <a href="frame-forward.html">Frame Forward</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <p class="lang"><b>EN</b> / <a href="fr-frame-forward.html" lang="fr">FR</a></p>
+</div>
+
+<main id="main">
+
+<!-- The work is the first screen. Pick a title and the picture changes. -->
+<section class="hero" id="work" aria-label="Selected work">
+  <div class="stage" id="stage">
+    <figure class="slide on" data-i="0"><img src="img/hero.jpg" alt="A roller hockey player moving the ball up the rink during a game" fetchpriority="high"></figure>
+    <figure class="slide" data-i="1"><img src="img/yeg-eats.jpg" alt="A restaurant owner at his counter" loading="lazy"></figure>
+    <figure class="slide" data-i="2"><img src="img/community-pulse.jpg" alt="An interview being filmed in stadium seats" loading="lazy"></figure>
+    <figure class="slide" data-i="3"><img src="img/northern-highlights.jpg" alt="A camera operator with a headset at a night game" loading="lazy"></figure>
+    <figure class="slide" data-i="4"><img src="img/the-love-power.jpg" alt="A camera operator at work behind a row of cameras" loading="lazy"></figure>
+    <div class="shade"></div>
+  </div>
+
+  <div class="hero-in">
+    <div class="say" id="say" aria-live="polite">
+      <p class="tag" id="sayTag">Edmonton, Alberta</p>
+      <h1 id="sayTitle">Alberta stories,<br>on screen.</h1>
+      <p class="line" id="sayLine">Documentary, live sport and community production in Edmonton.</p>
+      <div class="cta">
+        <a class="btn light" id="sayBtn" href="work.html">Explore our work</a>
+        <a class="under" href="frame-forward.html">Discover Frame Forward</a>
+      </div>
+    </div>
+
+    <ul class="index" id="index" aria-label="Projects">
+      <li><button type="button" data-i="0" data-href="work-blackbird-cup-2025.html" data-tag="2025 · Live sport" data-line="From rinkside cameras to the final broadcast edit, Orchard Lane helped bring Alberta roller hockey to television. The 2025 championship aired on ESPN2 and TSN5."><b>APRHL Blackbird Cup</b><span>2025 · Live sport</span></button></li>
+      <li><button type="button" data-i="1" data-href="work-yeg-eats.html" data-tag="2020 to 2022 · Documentary series" data-line="Each episode starts with a dish and the Edmonton restaurant owner who knows its story."><b>YEG Eats</b><span>2020 to 2022 · Documentary series</span></button></li>
+      <li><button type="button" data-i="2" data-href="work-community-pulse-alberta.html" data-tag="2023 · Series" data-line="A TELUS STORYHIVE Summer Crew production, hosted by Alex Alphonse."><b>Community Pulse Alberta</b><span>2023 · Series</span></button></li>
+      <li><button type="button" data-i="3" data-href="work-northern-highlights.html" data-tag="2021 · Series pilot" data-line="A day in the life interview series about emerging and established Canadian athletes."><b>Northern Highlights</b><span>2021 · Series pilot</span></button></li>
+      <li><button type="button" data-i="4" data-href="work-the-love-power.html" data-tag="2022 · Documentary film" data-line="A documentary film for Rhema Glow Church about the role of love in the lives of its young adults."><b>The Love Power</b><span>2022 · Documentary film</span></button></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Studio origin -->
+<section class="studio" id="studio">
+  <p class="statement reveal">Orchard Lane Media is an Edmonton production company working in documentary, live sport and community storytelling. Founded by six Edmonton creators in 2021, the studio is led today by co founder Alex Alphonse.</p>
+  <div class="founders reveal">
+    <h2><a href="people.html">The founding collective</a></h2>
+    <ul>
+      <li><b>Alex Alphonse</b><span>Chief Executive Officer</span></li>
+      <li><b>Bimbola Adu</b><span>Chief Financial Officer</span></li>
+      <li><b>Tomi Okunnuga</b><span>Chief Marketing Officer</span></li>
+      <li><b>Woody Mike Pabai</b><span>Chief Operating Officer</span></li>
+      <li><b>Rey Ndoli</b><span>Chief Technology Officer</span></li>
+      <li><b>Alain Intwali</b><span>Co founder</span></li>
+    </ul>
+  </div>
+  <figure class="crew reveal"><img src="img/crew.jpg" alt="A crew member at the production desk beside the rink" loading="lazy"></figure>
+</section>
+
+<!-- Frame Forward -->
+<section class="ff" id="frame-forward">
+  <div class="ff-copy">
+    <p class="tag reveal">Frame Forward</p>
+    <h2 class="reveal">Your first role on a production crew.</h2>
+    <p class="reveal">Frame Forward is Orchard Lane Media's work experience initiative for youth and emerging creators in Alberta. Work alongside a mentor, take responsibility for a crew task and see how your footage or sound fits into the finished piece.</p>
+    <a class="btn dark reveal" href="frame-forward.html">Discover Frame Forward</a>
+  </div>
+  <figure class="ff-photo reveal"><img src="img/frame-forward.jpg" alt="A young crew member setting up a camera on a tripod at an outdoor community event" loading="lazy"></figure>
+  <div class="proof reveal">
+    <div><b>8</b><span>participants aged 14 to 26 took part in the summer 2026 pilot</span></div>
+    <div><b>7</b><span>completed the Community Sports Media Production Mentorship</span></div>
+  </div>
+</section>
+
+<!-- Plan a production -->
+<section class="plan" id="contact">
+  <h2 class="reveal">Tell us about your production.</h2>
+  <p class="reveal">Bring us the story, the event date or the broadcast brief. We can help shape the production, crew the shoot and deliver the finished piece.</p>
+  <a class="btn clay reveal" href="contact.html?type=Production%20inquiry">Plan a production</a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <svg class="foot-mark" viewBox="0 0 186 92" aria-hidden="true"><use href="#olm"/></svg>
+  <div class="foot-cols">
+    <p>Orchard Lane Media<br>Edmonton, Alberta</p>
+    <p><a href="mailto:orchardlmediagroup@gmail.com">orchardlmediagroup@gmail.com</a></p>
+    <p><a href="work.html">Work</a><br><a href="frame-forward.html">Frame Forward</a><br><a href="privacy.html">Privacy</a></p>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>
