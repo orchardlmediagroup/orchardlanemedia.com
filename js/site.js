@@ -156,8 +156,9 @@
     apply(false);
   }
 
-  /* ---- Contact: checks the fields, then opens the visitor's own email with the message filled in.
-          No server yet, so nothing is stored or sent by the site itself. ---- */
+  /* ---- Contact: checks the fields, then sends the inquiry through FormSubmit (formsubmit.co),
+          which emails it to orchardlmediagroup@gmail.com. The site stores nothing. If the send fails,
+          it falls back to opening the visitor's own email app with the message filled in. ---- */
   var form = document.getElementById('inquiry');
   if (form) {
     var pre = params.get('type') || params.get('service');
@@ -167,6 +168,7 @@
     }
     var summary = document.getElementById('errors');
     var done = document.getElementById('sent');
+    var sending = false;
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var bad = [];
@@ -196,8 +198,39 @@
         (fr ? 'Lieu : ' : 'Location: ') + v('location'),
         '', v('message')
       ].join('\n');
-      location.href = 'mailto:orchardlmediagroup@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      done.hidden = false; done.focus();
+      var btn = form.querySelector('[type=submit]');
+      var label = btn.textContent;
+      var mailApp = function () {
+        location.href = 'mailto:orchardlmediagroup@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        done.textContent = fr ? 'L’envoi n’a pas fonctionné, alors votre application de courriel s’est ouverte avec votre demande prête à envoyer.' : 'The send did not go through, so your email app has opened with your inquiry ready to send.';
+        done.hidden = false; done.focus();
+      };
+      if (sending) return;
+      sending = true; btn.disabled = true; btn.textContent = fr ? 'Envoi…' : 'Sending…';
+      fetch('https://formsubmit.co/ajax/orchardlmediagroup@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'Website inquiry: ' + subject,
+          _replyto: v('email'),
+          _template: 'table',
+          _captcha: 'false',
+          _honey: v('_honey'),
+          Name: v('name'), Email: v('email'), 'Inquiry type': v('type'), 'Reply language': v('language'),
+          Organization: v('organization'), 'Project date': v('date'), Location: v('location'),
+          Message: v('message'), Page: fr ? 'French contact page' : 'English contact page'
+        })
+      }).then(function (r) { return r.json().then(function (j) { return r.ok && String(j.success) === 'true'; }); })
+        .catch(function () { return false; })
+        .then(function (ok) {
+          sending = false; btn.disabled = false; btn.textContent = label;
+          if (!ok) { mailApp(); return; }
+          form.reset();
+          all('.field', form).forEach(function (el) { el.hidden = true; });
+          form.querySelector('.fine').hidden = true; btn.hidden = true;
+          done.textContent = fr ? 'Merci, votre demande a été envoyée à Orchard Lane Media. Nous vous répondrons par courriel.' : 'Thank you, your inquiry was sent to Orchard Lane Media. We will reply by email.';
+          done.hidden = false; done.focus();
+        });
     });
   }
 
