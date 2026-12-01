@@ -343,3 +343,5 @@ ol{list-style:none;padding:0}
 .duo img{width:100%;height:100%;object-fit:cover;display:block}
 .duo figure:last-child img{object-position:70% 30%}
 @media (max-width:900px){.duo{grid-template-columns:1fr;height:auto;margin-bottom:56px}.duo figure{aspect-ratio:4/3}.duo figure:last-child{aspect-ratio:4/5}}
+
+.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
