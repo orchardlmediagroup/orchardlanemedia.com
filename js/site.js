@@ -203,7 +203,7 @@
       var mailApp = function () {
         location.href = 'mailto:orchardlmediagroup@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
         done.textContent = fr ? 'L’envoi n’a pas fonctionné, alors votre application de courriel s’est ouverte avec votre demande prête à envoyer.' : 'The send did not go through, so your email app has opened with your inquiry ready to send.';
-        done.hidden = false; done.focus();
+        done.hidden = false; done.scrollIntoView({ block: 'center' }); done.focus({ preventScroll: true });
       };
       if (sending) return;
       sending = true; btn.disabled = true; btn.textContent = fr ? 'Envoi…' : 'Sending…';
@@ -229,7 +229,7 @@
           all('.field', form).forEach(function (el) { el.hidden = true; });
           form.querySelector('.fine').hidden = true; btn.hidden = true;
           done.textContent = fr ? 'Merci, votre demande a été envoyée à Orchard Lane Media. Nous vous répondrons par courriel.' : 'Thank you, your inquiry was sent to Orchard Lane Media. We will reply by email.';
-          done.hidden = false; done.focus();
+          done.hidden = false; done.scrollIntoView({ block: 'center' }); done.focus({ preventScroll: true });
         });
     });
   }
